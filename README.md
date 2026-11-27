@@ -157,5 +157,5 @@ Contributions are warmly welcomed! Help keep this repository the most accurate, 
 
 1. 🍴 **Fork the repository**.
 2. 🌿 **Create a new branch** (`git checkout -b feature/add-new-graph-tool`).
-3. 📝 **Add your project** under the appropriate category with a concise description, official GitHub link, and star badge.
+3. 📝 **Add your project** under the appropriate category with a concise description, official GitHub link, and Stars_Badge.
 4. 📬 **Submit a Pull Request** with a brief summary of the project and why it belongs here.
