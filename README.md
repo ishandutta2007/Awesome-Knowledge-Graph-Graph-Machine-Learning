@@ -44,31 +44,21 @@ A curated list of top knowledge graph databases, graph machine learning (Graph M
 
 ## SaaS/Hosted Platforms
 
+### Sector Overview & Market Dynamics
+The global graph database and graph analytics market is valued between $2.4B and $3.8B (projected to reach $10B–$20B by 2030 at a ~28% CAGR), propelled by knowledge graphs, GraphRAG, and enterprise generative AI. The sector is **moderately fragmented**: while cloud hyperscalers (e.g., AWS Neptune) and pure-play category pioneers (e.g., Neo4j) capture significant enterprise mindshare, intense specialization across real-time streaming, RDF reasoning, multi-model data fabrics, and embedded architectures maintains healthy competition without a single winner-take-all monopoly.
 
-
-Commercial, fully managed cloud graph databases, enterprise semantic knowledge platforms, and hosted graph analytics services.
-
-
-
-* **[Neo4j Aura (AuraDB & AuraDS)](https://neo4j.com)** - Fully managed cloud graph database and graph data science service built on the native Neo4j property graph engine.
-
-* **[Amazon Neptune](https://amazon.com)** - Managed cloud graph database service by AWS supporting both Property Graph (openCypher, Gremlin) and W3C RDF (SPARQL) models.
-
-* **[TigerGraph Cloud](https://tigergraph.com)** - Enterprise cloud-native distributed graph database and analytics platform engineered for deep link analysis and real-time fraud detection.
-
-* **[Memgraph Cloud](https://memgraph.com)** - Managed in-memory, Cypher-compatible streaming graph database built in C++ for real-time graph analytics.
-
-* **[ArangoGraph Insights Platform (ArangoDB Oasis)](https://arangodb.com)** - Fully managed multi-model cloud database combining graph, document, and search engines with GraphML capabilities.
-
-* **[Stardog Cloud](https://stardog.com)** - Commercial enterprise knowledge graph platform unifying disparate data silos with semantic reasoning and virtual graphs.
-
-* **[Cambridge Semantics (Anzo)](https://cambridgesemantics.com)** - Enterprise semantic data fabric and knowledge graph platform powered by an in-memory MPP graph engine.
-
-* **[Dgraph Cloud](https://dgraph.io)** - Managed horizontally scalable, distributed GraphQL and graph database service with native ACID transactions.
-
-* **[Katana Graph (Intel / Commercial Graph Analytics)](https://intel.com)** - High-performance distributed graph processing and Graph AI platform engineered for massive-scale enterprise workloads.
-
-* **[TypeDB Cloud (formerly Grakn)](https://typedb.com)** - Cloud-hosted polymorphic database featuring an expressive type-theoretic schema and automated symbolic reasoning engine.
+| Product | Company Size (Revenue / Valuation) | Pricing (Starting Tier) | Free Tier / Trial Limits | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Amazon Neptune](https://amazon.com)** | **$638B** Rev (2024) / **~$2.6T** MCap (Amazon) | **$0.073/hour** ($0.053/hr `db.t4g.medium` + storage & I/O) or Serverless from **$0.025/NCU-hr** | **30-day Free Trial**: 750 hrs `db.t3.medium`/`db.t4g.medium`, 10M I/O requests, 1 GB storage, 1 GB backup storage | Managed cloud graph database service by AWS supporting both Property Graph (openCypher, Gremlin) and W3C RDF (SPARQL) models. |
+| **[Katana Graph (Intel / Commercial Graph Analytics)](https://intel.com)** | **$53.1B** Rev (2024) / **~$87B** MCap (Intel) *(Startup raised $28.5M)* | **$0.50/node-hr** (Cloud marketplace compute starting rate) / Enterprise custom | **30-day Free Trial**: PoC developer evaluation sandbox on cloud marketplace | High-performance distributed graph processing and Graph AI platform engineered for massive-scale enterprise workloads (backed by Intel Capital). |
+| **[Cambridge Semantics (Anzo)](https://cambridgesemantics.com)** | **$660M** Rev / **$10.6B** Acquisition Valuation (Altair / Siemens) | **$2,500/month** (Entry cloud marketplace bundle / Altair Units licensing) | **14-day Free Trial**: Guided technical PoC sandbox instance | Enterprise semantic data fabric and knowledge graph platform powered by an in-memory MPP graph engine (acquired by Altair / Siemens). |
+| **[Neo4j Aura (AuraDB & AuraDS)](https://neo4j.com)** | **$200M+** ARR / **$2.0B** Valuation | **$0.09/GB-RAM/hour** (~$65/month for 1 GB instance on AuraDB Professional) | **Free Forever**: 1 database instance, up to 200,000 nodes & 400,000 relationships (pauses after 3 days of write inactivity) | Fully managed cloud graph database and graph data science service built on the native Neo4j property graph engine. |
+| **[TigerGraph Cloud](https://tigergraph.com)** | **$10M–$50M** ARR / **$500M–$1B** Est. Valuation ($172M raised) | **$0.24/hour** (~$175/month for TG.4.8 instance) + $0.20/GB-month storage | **Free Forever**: 1 free tier cluster (Savanna Free), single workspace, manual snapshots (auto-pauses after 1 hr of inactivity, terminated if inactive 7 days) | Enterprise cloud-native distributed graph database and analytics platform engineered for deep link analysis and real-time fraud detection. |
+| **[ArangoGraph Insights Platform (ArangoDB Oasis)](https://arangodb.com)** | **$10M–$15M** ARR / **~$100M** Est. Valuation ($66M raised) | **$0.21/hour** (~$150/month for minimal single-node cloud deployment) | **14-day Free Trial**: Full-featured managed cloud evaluation cluster (Self-hosted Community Edition is free up to 100 GB storage) | Fully managed multi-model cloud database combining graph, document, and search engines with GraphML capabilities. |
+| **[Stardog Cloud](https://stardog.com)** | **$13M–$14M** ARR / **~$75M–$100M** Est. Valuation ($32.5M raised) | **$499/month** (Stardog Essentials / Team starting tier) | **Free Forever**: Renewable 1-year free license, shared hosting, up to 1,000,000 edges, up to 3 databases | Commercial enterprise knowledge graph platform unifying disparate data silos with semantic reasoning and virtual graphs. |
+| **[Dgraph Cloud](https://dgraph.io)** | **$2M–$5M** ARR / **$23.5M** Total Raised (Acquired by Hypermode / Istari) | **$39.99/backend/month** (Shared Cloud tier; Dedicated starts at $199/month) | **Free Forever**: Shared compute backend, up to 1 MB data transfer/day (Self-hosted Apache 2.0 open-source edition is 100% free) | Managed horizontally scalable, distributed GraphQL and graph database service with native ACID transactions. |
+| **[Memgraph Cloud](https://memgraph.com)** | **$2M–$5M** ARR / **$15M–$25M** Est. Valuation ($14M raised) | **$0.0672/hour** (~$58.88/month for 1 GB RAM / 2 vCPU instance on AWS) | **14-day Free Trial**: Full enterprise cloud instance up to 32 GB RAM, 8 vCPUs on AWS | Managed in-memory, Cypher-compatible streaming graph database built in C++ for real-time graph analytics. |
+| **[TypeDB Cloud (formerly Grakn)](https://typedb.com)** | **$1M–$3M** ARR / **$10M–$15M** Est. Valuation ($14.6M raised) | **$0.07/hour** (~$50/month Launch tier with up to 1 TB storage) | **Free Forever**: Dedicated cloud database server with 2 vCPUs, 4 GB RAM, and up to 10 GB storage | Cloud-hosted polymorphic database featuring an expressive type-theoretic schema and automated symbolic reasoning engine. |
 
 
 
