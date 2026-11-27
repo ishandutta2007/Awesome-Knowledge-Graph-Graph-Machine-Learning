@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0c16" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070913" />
+    </linearGradient>
+
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.08" />
+      <circle cx="40" cy="40" r="1" fill="#818cf8" fill-opacity="0.15" />
+    </pattern>
+
+    <!-- Glowing Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.25; }
+      50% { transform: scale(1.15) translate(20px, -15px); opacity: 0.45; }
+    }
+    @keyframes pulseOrb2 {
+      0%, 100% { transform: scale(1.1) translate(0, 0); opacity: 0.2; }
+      50% { transform: scale(0.9) translate(-25px, 20px); opacity: 0.4; }
+    }
+    @keyframes dashCycle {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes floatNode {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatNodeRev {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .orb-1 { animation: pulseOrb 10s ease-in-out infinite; transform-origin: 250px 180px; }
+    .orb-2 { animation: pulseOrb2 12s ease-in-out infinite; transform-origin: 950px 220px; }
+    .data-edge { stroke-dasharray: 6, 8; animation: dashCycle 6s linear infinite; }
+    .data-edge-fast { stroke-dasharray: 4, 6; animation: dashCycle 4s linear infinite; }
+    .floating-1 { animation: floatNode 6s ease-in-out infinite; }
+    .floating-2 { animation: floatNodeRev 7s ease-in-out infinite; }
+    .floating-3 { animation: floatNode 5.5s ease-in-out infinite; }
+    .title-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -0.5px; }
+    .subtitle-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; letter-spacing: 0.2px; }
+    .pill-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace; font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Background Base -->
+  <rect width="1200" height="420" fill="url(#bgGrad)" rx="16" />
+  <rect width="1200" height="420" fill="url(#gridPattern)" rx="16" />
+
+  <!-- Dynamic Ambient Glowing Orbs in Background -->
+  <g>
+    <circle class="orb-1" cx="240" cy="160" r="180" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle class="orb-2" cx="960" cy="240" r="210" fill="#a855f7" filter="url(#softGlow)" />
+    <circle class="orb-1" cx="600" cy="380" r="160" fill="#6366f1" filter="url(#softGlow)" />
+  </g>
+
+  <!-- Dynamic Graph Network Connections (Background Flow) -->
+  <g opacity="0.45">
+    <!-- Left Cluster Connections -->
+    <line x1="80" y1="120" x2="180" y2="240" stroke="#38bdf8" stroke-width="1.5" class="data-edge" />
+    <line x1="180" y1="240" x2="110" y2="340" stroke="#818cf8" stroke-width="1.5" class="data-edge-fast" />
+    <line x1="180" y1="240" x2="300" y2="310" stroke="#c084fc" stroke-width="1.5" class="data-edge" />
+    <line x1="80" y1="120" x2="260" y2="100" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3, 5" />
+    <line x1="260" y1="100" x2="300" y2="310" stroke="#6366f1" stroke-width="1.2" class="data-edge" />
+
+    <!-- Right Cluster Connections -->
+    <line x1="940" y1="110" x2="1060" y2="190" stroke="#c084fc" stroke-width="1.5" class="data-edge" />
+    <line x1="1060" y1="190" x2="1120" y2="320" stroke="#818cf8" stroke-width="1.5" class="data-edge-fast" />
+    <line x1="1060" y1="190" x2="960" y2="330" stroke="#38bdf8" stroke-width="1.5" class="data-edge" />
+    <line x1="940" y1="110" x2="860" y2="230" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="4, 6" />
+    <line x1="860" y1="230" x2="960" y2="330" stroke="#22d3ee" stroke-width="1.5" class="data-edge-fast" />
+
+    <!-- Transverse subtle cross links -->
+    <line x1="300" y1="310" x2="450" y2="360" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2, 4" opacity="0.3" />
+    <line x1="750" y1="360" x2="860" y2="230" stroke="#a855f7" stroke-width="1" stroke-dasharray="2, 4" opacity="0.3" />
+  </g>
+
+  <!-- Dynamic Graph Nodes (Background Network) -->
+  <g>
+    <!-- Left Nodes -->
+    <g class="floating-1">
+      <circle cx="80" cy="120" r="8" fill="#38bdf8" filter="url(#glow)" />
+      <circle cx="80" cy="120" r="16" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4" />
+    </g>
+    <g class="floating-2">
+      <circle cx="180" cy="240" r="11" fill="#818cf8" filter="url(#glow)" />
+      <circle cx="180" cy="240" r="22" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.35" />
+    </g>
+    <g class="floating-3">
+      <circle cx="110" cy="340" r="7" fill="#22d3ee" filter="url(#glow)" />
+      <circle cx="300" cy="310" r="9" fill="#c084fc" filter="url(#glow)" />
+      <circle cx="260" cy="100" r="6" fill="#818cf8" filter="url(#glow)" />
+    </g>
+
+    <!-- Right Nodes -->
+    <g class="floating-2">
+      <circle cx="940" cy="110" r="8" fill="#818cf8" filter="url(#glow)" />
+      <circle cx="940" cy="110" r="18" fill="none" stroke="#818cf8" stroke-width="1" stroke-opacity="0.4" />
+    </g>
+    <g class="floating-1">
+      <circle cx="1060" cy="190" r="12" fill="#c084fc" filter="url(#glow)" />
+      <circle cx="1060" cy="190" r="24" fill="none" stroke="#c084fc" stroke-width="1.2" stroke-opacity="0.4" />
+    </g>
+    <g class="floating-3">
+      <circle cx="1120" cy="320" r="8" fill="#38bdf8" filter="url(#glow)" />
+      <circle cx="960" cy="330" r="10" fill="#22d3ee" filter="url(#glow)" />
+      <circle cx="860" cy="230" r="7" fill="#818cf8" filter="url(#glow)" />
+    </g>
+  </g>
+
+  <!-- FOREGROUND CONTENT: Header, Badge, Titles, Subtitle, Feature Pills (Always Crisp & Unobstructed) -->
+  <g id="foreground-content">
+    <!-- Top Pill Badge -->
+    <g transform="translate(600, 72)">
+      <rect x="-140" y="-14" width="280" height="28" rx="14" fill="#1e293b" fill-opacity="0.85" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5" />
+      <circle cx="-116" cy="0" r="4" fill="#22d3ee">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <text x="-102" y="4" fill="#94a3b8" class="pill-text">CURATED RESEARCH &amp; PLATFORMS</text>
+    </g>
+
+    <!-- Main Title -->
+    <text class="title-text" x="600" y="148" text-anchor="middle" font-size="44" fill="url(#primaryGrad)" filter="url(#glow)">
+      Awesome Knowledge Graph
+    </text>
+    <text class="title-text" x="600" y="202" text-anchor="middle" font-size="38" fill="#f8fafc">
+      &amp; Graph Machine Learning
+    </text>
+
+    <!-- Subtitle -->
+    <text class="subtitle-text" x="600" y="254" text-anchor="middle" font-size="16" fill="#94a3b8">
+      Top Graph Databases • GNNs • GraphRAG • RDF Triplestores • Analytics Engines
+    </text>
+
+    <!-- Feature Tech Pills Container -->
+    <g transform="translate(600, 316)">
+      <!-- Pill 1: Knowledge Graphs -->
+      <g transform="translate(-390, 0)">
+        <rect x="-65" y="-15" width="130" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#38bdf8" class="pill-text">🕸️ Knowledge Graph</text>
+      </g>
+      <!-- Pill 2: Graph ML / GNN -->
+      <g transform="translate(-235, 0)">
+        <rect x="-70" y="-15" width="140" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#818cf8" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#818cf8" class="pill-text">🧠 Graph ML &amp; GNNs</text>
+      </g>
+      <!-- Pill 3: GraphRAG -->
+      <g transform="translate(-75, 0)">
+        <rect x="-65" y="-15" width="130" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#c084fc" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#c084fc" class="pill-text">⚡ GraphRAG &amp; AI</text>
+      </g>
+      <!-- Pill 4: Graph Databases -->
+      <g transform="translate(85, 0)">
+        <rect x="-70" y="-15" width="140" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#22d3ee" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#22d3ee" class="pill-text">💾 Graph Databases</text>
+      </g>
+      <!-- Pill 5: RDF / Semantic Web -->
+      <g transform="translate(245, 0)">
+        <rect x="-70" y="-15" width="140" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#f472b6" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#f472b6" class="pill-text">📑 RDF &amp; Triplestores</text>
+      </g>
+      <!-- Pill 6: Open-Source -->
+      <g transform="translate(390, 0)">
+        <rect x="-55" y="-15" width="110" height="30" rx="15" fill="#1e293b" fill-opacity="0.9" stroke="#34d399" stroke-width="1" />
+        <text x="0" y="4" text-anchor="middle" fill="#34d399" class="pill-text">⭐ Open Source</text>
+      </g>
+    </g>
+
+    <!-- Subtle Footer Border Accent -->
+    <rect x="250" y="375" width="700" height="2" fill="url(#primaryGrad)" opacity="0.6" rx="1" />
+  </g>
+</svg>
